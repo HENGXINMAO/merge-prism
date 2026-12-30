@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Merge Prism · Integration review</title>
+    <style>
+      {{CSS}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="33" height="31" viewBox="0 0 33 31" fill="none" aria-hidden="true">
+            <path
+              d="M2 27 16 3l14 24H2Z"
+              stroke="#fea959"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path d="m10 27 10-17m-2 17 6-10" stroke="#fea959" stroke-width="3" />
+          </svg>
+          Merge Prism
+        </div>
+        <span class="tag">Integration review</span>
+        <button id="download">Export order <span aria-hidden="true">↓</span></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="summary">
+          <div id="base"></div>
+          <h1 id="headline"></h1>
+          <p id="verdict"></p>
+        </div>
+        <div id="distribution" aria-label="Distribution of final results"></div>
+      </div>
+      <div class="layout">
+        <div class="primary">
+          <section>
+            <div class="top">
+              <h2>Merge orders</h2>
+              <span id="showing" aria-live="polite"></span>
+            </div>
+            <div class="toolbar">
+              <div class="toggles" aria-label="Filter orders" role="group">
+                <button data-mode="all" aria-pressed="true">All</button>
+                <button data-mode="clean" aria-pressed="false">Clean</button>
+                <button data-mode="blocked" aria-pressed="false">Blocked</button>
+              </div>
+              <label
+                ><span>Start with</span
+                ><select id="first">
+                  <option value="">Any branch</option>
+                </select></label
+              >
+            </div>
+            <div id="head" class="order"></div>
+            <div id="orders"></div>
+            <div class="legend">
+              <span>Merged</span><span>Included earlier</span><span>Conflict</span
+              ><span>Skipped</span>
+            </div>
+          </section>
+          <details id="commits">
+            <summary>Input commits</summary>
+            <div id="pins"></div>
+          </details>
+        </div>
+        <section id="inspector">
+          <div id="detail"></div>
+          <div id="compare">
+            <div class="top">
+              <h2>Tree comparison</h2>
+              <label
+                ><span>A →</span
+                ><select id="tree" aria-label="Compare tree A against"></select
+              ></label>
+            </div>
+            <div id="changes"></div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span>Git merge commits · Committed tips only</span
+        ><span>Inspect and test the result before merging.</span>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      {{DATA}}
+    </script>
+    <script>
+      {{JS}}
+    </script>
+  </body>
+</html>
